@@ -484,7 +484,7 @@
             <h2>L'actualité cyber, vue côté défense.</h2>
             <p>Je suis chaque semaine les vulnérabilités exploitées, les campagnes d'attaque et la réglementation, avec ce que j'en retiens en tant que défenseur.</p>
           </div>
-          <span class="watch__updated reveal">Mise à jour : 8 novembre 2026</span>
+          <span class="watch__updated reveal">Mise à jour : 23 novembre 2026</span>
         </div>
 
         <div class="filters reveal" role="group" aria-label="Filtrer la veille">
@@ -499,73 +499,73 @@
           <article class="news-card reveal" data-cat="vuln">
             <div class="news-card__visual" aria-hidden="true">
               <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="16" width="40" height="16" rx="3"/><path d="M10 22h3M16 22h3M22 22h3M28 22h3"/><path d="M10 27h3M16 27h3M22 27h3M28 27h3"/><circle cx="38" cy="24.5" r="1.6"/><path d="M14 16v-5M24 16v-5M34 16v-5"/></svg></span>
-              <span class="news-card__id"><b>CVE-2026-107441</b><small>Zyxel GS1900 · ~1 000 switchs</small></span>
+              <span class="news-card__id"><b>CVE-2026-123890</b><small>VMware vCenter · VMSA-2026-0009</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Vulnérabilité · Réseau</span><span class="sev sev--crit">Exploitée</span></div>
-            <h3>Zyxel : une zero-day a permis de compromettre près de 1 000 switchs GS1900</h3>
-            <p>La CVE-2026-107441 touche l'interface web d'administration et permet d'exécuter des commandes sans authentification. Les attaquants ont volé configurations et identifiants.</p>
-            <div class="news-card__take"><strong>Mon analyse</strong>Une interface d'administration ne devrait jamais être exposée : VLAN de management dédié, ACL et inventaire des firmwares.</div>
-            <a class="link" href="https://www.bleepingcomputer.com/news/security/zyxel-fixes-zero-day-exploited-to-hack-nearly-1-000-network-switches/" target="_blank" rel="noopener noreferrer">BleepingComputer · 4 nov. 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Vulnérabilité · Virtualisation</span><span class="sev sev--crit">Exploitée</span></div>
+            <h3>VMware vCenter : un contournement d'authentification exploité depuis septembre</h3>
+            <p>Broadcom a publié un correctif d'urgence, sans contournement possible. Selon Mandiant et Google, le groupe Armory Castle (UNC5221), lié à la Chine, l'exploitait déjà pour voler la base d'annuaire et les clés de signature SAML.</p>
+            <div class="news-card__take"><strong>Mon analyse</strong>vCenter doit rester sur un réseau d'administration isolé. Après le patch, il faut renouveler les clés SAML et rechercher des sessions administrateur anormales dans le SIEM.</div>
+            <a class="link" href="https://www.bleepingcomputer.com/news/security/vmware-patches-vcenter-zero-day-exploited-in-attacks-since-september/" target="_blank" rel="noopener noreferrer">BleepingComputer · 19 nov. 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-delay="1" data-cat="vuln">
             <div class="news-card__visual" aria-hidden="true">
               <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="28" rx="3"/><path d="M6 19h36M6 28h36M18 10v9M30 19v9M18 28v10"/><path d="M38 6l4 4M42 6l-4 4"/></svg></span>
-              <span class="news-card__id"><b>CVE-2026-76418</b><small>Cisco ASA / FTD · VPN SSL</small></span>
+              <span class="news-card__id"><b>CVE-2026-114938</b><small>Java4Shell · OpenJDK Base64</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Vulnérabilité · Cisco</span><span class="sev sev--crit">Exploitée</span></div>
-            <h3>Cisco ASA / FTD : une nouvelle zero-day fait planter les VPN SSL</h3>
-            <p>La CVE-2026-76418 vise les pare-feu avec le VPN SSL activé. Cisco a constaté une exploitation active en octobre 2026 et recommande de mettre à jour.</p>
-            <div class="news-card__take"><strong>Mon analyse</strong>Les équipements de bordure restent la cible n°1. Il faut surveiller leurs logs dans le SIEM, pas seulement ceux des serveurs.</div>
-            <a class="link" href="https://www.bleepingcomputer.com/news/security/cisco-warns-of-firewall-zero-day-exploited-to-crash-ssl-vpn-devices/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Vulnérabilité · Java</span><span class="sev sev--high">Critique</span></div>
+            <h3>Java4Shell : le CERT-FR alerte sur une faille du décodeur Base64 d'OpenJDK</h3>
+            <p>La faille peut entraîner un déni de service, voire une exécution de code dans certaines conditions (Java SE 17 à 27, processeurs avec AVX-512 VBMI). Keycloak, Jenkins, Jira ou Elasticsearch reposent sur OpenJDK.</p>
+            <div class="news-card__take"><strong>Mon analyse</strong>Aucune exploitation confirmée, mais la surface est énorme : inventorier les JVM exposées, patcher puis redémarrer les services, sans oublier les conteneurs.</div>
+            <a class="link" href="https://armees.com/java4shell-cve-2026-114938-alerte-anssi-infrastructures-critiques-18-novembre-2026/" target="_blank" rel="noopener noreferrer">Armées.com, d'après le CERT-FR · 18 nov. 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-delay="2" data-cat="threat">
             <div class="news-card__visual" aria-hidden="true">
-              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="22" width="24" height="18" rx="3"/><path d="M17 22v-6a7 7 0 0 1 14 0v6"/><path d="M24 29v4"/><path d="M4 8h10M4 13h7M34 8h10M37 13h7" stroke-dasharray="2 2"/></svg></span>
-              <span class="news-card__id"><b>3 × CVE chaînées</b><small>Ivanti Connect Secure</small></span>
+              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="6" width="20" height="36" rx="4"/><path d="M21 37h6"/><circle cx="24" cy="20" r="6"/><path d="M24 11v4M24 25v4M15 20h4M29 20h4"/></svg></span>
+              <span class="news-card__id"><b>178 sites</b><small>Optimizely · CNN, BBC, Zoom</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Menace · Accès distant</span><span class="sev sev--crit">Exploitée</span></div>
-            <h3>Ivanti Connect Secure : deux nouvelles zero-days enchaînées depuis octobre</h3>
-            <p>Elles ont été combinées à un contournement d'authentification. L'attaquant n'a déposé ni malware ni webshell et a falsifié les journaux pour échapper à l'outil d'intégrité d'Ivanti.</p>
-            <div class="news-card__take"><strong>Mon analyse</strong>Un argument fort pour exporter les logs hors de l'équipement, en temps réel, vers un SIEM comme Wazuh.</div>
-            <a class="link" href="https://mezha.net/eng/news/mezha-25da7cc19e080631d8d6f1e3_ivanti_patches_two/" target="_blank" rel="noopener noreferrer">Mezha, d'après BleepingComputer · 2 nov. 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Menace · Supply chain</span><span class="sev sev--high">Campagne</span></div>
+            <h3>Optimizely : du code malveillant injecté sur au moins 178 sites web</h3>
+            <p>Via la plateforme Optimizely, des attaquants ont inséré un script sur des sites comme CNN, BBC ou Zoom pour voler des numéros de carte et remplacer des adresses de portefeuilles crypto.</p>
+            <div class="news-card__take"><strong>Mon analyse</strong>Un script tiers a les mêmes droits que le code du site : une CSP stricte et le contrôle d'intégrité des scripts (SRI) limitent fortement ce risque.</div>
+            <a class="link" href="https://latestincyber.substack.com/p/cyberattack-sunday-nov-15th-21st" target="_blank" rel="noopener noreferrer">Latest in Cyber · 22 nov. 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-cat="threat">
             <div class="news-card__visual" aria-hidden="true">
-              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="6" width="20" height="36" rx="4"/><path d="M21 37h6"/><circle cx="24" cy="20" r="6"/><path d="M24 11v4M24 25v4M15 20h4M29 20h4"/></svg></span>
-              <span class="news-card__id"><b>APT29</b><small>Zero-click · iOS &amp; Android</small></span>
+              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="22" width="24" height="18" rx="3"/><path d="M17 22v-6a7 7 0 0 1 14 0v6"/><path d="M24 29v4"/><path d="M4 8h10M4 13h7M34 8h10M37 13h7" stroke-dasharray="2 2"/></svg></span>
+              <span class="news-card__id"><b>BO Team</b><small>Log4Shell · vCenter</small></span>
             </div>
             <div class="news-card__meta"><span class="news-card__cat">Menace · APT</span><span class="sev sev--high">Campagne</span></div>
-            <h3>APT29 : attaques « zero-click » sur iOS et Android via des sites piégés</h3>
-            <p>Sekoia attribue à APT29 une vaste campagne de « watering hole » qui vole cookies, bases de messageries et identifiants, sans interaction après la visite.</p>
-            <div class="news-card__take"><strong>Mon analyse</strong>Les failles connues (n-day) suffisent face aux appareils non patchés : la gestion des mobiles fait partie du périmètre.</div>
-            <a class="link" href="https://www.bleepingcomputer.com/news/security/hackers-use-n-day-exploits-in-zero-click-attacks-on-ios-android-devices/" target="_blank" rel="noopener noreferrer">BleepingComputer · 4 nov. 2026 ↗</a>
+            <h3>BO Team : des mois d'intrusion chez un éditeur russe via Log4Shell</h3>
+            <p>D'après Kaspersky, le groupe est entré par Log4Shell sur un serveur VMware vCenter non corrigé, puis a compromis le serveur de signature de code de l'éditeur.</p>
+            <div class="news-card__take"><strong>Mon analyse</strong>Une faille de 2021 suffit encore : la gestion des correctifs et la protection des clés de signature (HSM, accès restreint) restent des priorités.</div>
+            <a class="link" href="https://latestincyber.substack.com/p/cyberattack-sunday-nov-15th-21st" target="_blank" rel="noopener noreferrer">Latest in Cyber · 22 nov. 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-delay="1" data-cat="reg">
             <div class="news-card__visual" aria-hidden="true">
               <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 5H13a3 3 0 0 0-3 3v32a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3V15z"/><path d="M28 5v10h10"/><path d="M17 27l5 5 9-10"/></svg></span>
-              <span class="news-card__id"><b>NIS2 · ReCyF</b><small>Référentiel ANSSI</small></span>
+              <span class="news-card__id"><b>Loi Résilience</b><small>464 voix contre 64</small></span>
             </div>
             <div class="news-card__meta"><span class="news-card__cat">Réglementation · France</span><span class="sev sev--info">NIS2</span></div>
-            <h3>ReCyF : le référentiel de l'ANSSI pour se conformer à NIS2</h3>
-            <p>Depuis le 17 mars 2026, l'ANSSI publie le Référentiel Cyber France, qui liste les mesures recommandées pour atteindre les objectifs de sécurité de NIS2.</p>
-            <div class="news-card__take"><strong>Mon analyse</strong>NIS2 élargit fortement le nombre d'entités concernées : la demande en profils SOC et conformité va continuer de croître.</div>
-            <a class="link" href="https://www.journaldunet.com/cybersecurite/1551041-cybersecurite-2026-les-hackers-n-ont-plus-besoin-de-pirater-votre-entreprise-ils-s-y-connectent/" target="_blank" rel="noopener noreferrer">Journal du Net ↗</a>
+            <h3>NIS2 : l'Assemblée nationale adopte la loi Résilience</h3>
+            <p>Le 17 novembre 2026, les députés ont adopté le projet de loi qui transpose NIS2, DORA et la directive REC. Une commission mixte paritaire reste possible, les versions du Sénat et de l'Assemblée différant.</p>
+            <div class="news-card__take"><strong>Mon analyse</strong>L'entrée en vigueur se rapproche pour des milliers d'entités : c'est le moment de cartographier ses actifs et de formaliser la détection et la gestion des incidents.</div>
+            <a class="link" href="https://www.leto.legal/news/nis-2-loi-resilience-adoptee-assemblee-464-voix-17-novembre-2026" target="_blank" rel="noopener noreferrer">Leto · 17 nov. 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-delay="2" data-cat="event">
             <div class="news-card__visual" aria-hidden="true">
               <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="32" rx="4"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M13 27h4M22 27h4M31 27h4M13 34h4M22 34h4"/></svg></span>
-              <span class="news-card__id"><b>16 → 19 nov.</b><small>Cotonou · Paris</small></span>
+              <span class="news-card__id"><b>4 → 5 déc.</b><small>Dakar · CTF ICS/SCADA</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Événement · Agenda</span><span class="sev sev--info">Novembre</span></div>
-            <h3>Cyber Africa Forum (Cotonou) et Cloud &amp; Cyber Security Expo (Paris)</h3>
-            <p>Deux rendez-vous ce mois-ci : le Cyber Africa Forum les 16 et 17 novembre à Cotonou, puis Cloud &amp; Cyber Security Expo les 18 et 19 novembre à Paris Expo Porte de Versailles.</p>
-            <div class="news-card__take"><strong>Mon analyse</strong>Au programme : IA, NIS2, Cyber Resilience Act et géopolitique cyber. De bonnes occasions de rencontrer des recruteurs.</div>
-            <a class="link" href="https://www.it-connect.fr/cloud-cyber-security-expo-paris-2026-programme/" target="_blank" rel="noopener noreferrer">IT-Connect ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Événement · Agenda</span><span class="sev sev--info">Décembre</span></div>
+            <h3>Nuit du Hack Dakar 2026 : une nuit de CTF avec une catégorie systèmes industriels</h3>
+            <p>La deuxième édition se tiendra du 4 décembre à 20 h au 5 décembre à 7 h à la Swiss UMEF University de Dakar, avec jusqu'à 250 compétiteurs attendus.</p>
+            <div class="news-card__take"><strong>Mon analyse</strong>La catégorie ICS/SCADA est une bonne occasion de pratiquer la sécurité industrielle, un domaine encore rare dans les formations.</div>
+            <a class="link" href="https://www.socialnetlink.org/2026/11/20/nuit-du-hack-dakar-2026-cybersecurite-ctf/" target="_blank" rel="noopener noreferrer">Socialnetlink · 20 nov. 2026 ↗</a>
           </article>
         </div>
 

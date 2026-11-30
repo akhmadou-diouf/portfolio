@@ -476,7 +476,7 @@
             <h2>Cyber news, from a defender's view.</h2>
             <p>Every week I follow exploited vulnerabilities, attack campaigns and regulation, along with my takeaways as a defender.</p>
           </div>
-          <span class="watch__updated reveal">Updated: November 23, 2026</span>
+          <span class="watch__updated reveal">Updated: November 30, 2026</span>
         </div>
 
         <div class="filters reveal" role="group" aria-label="Filter the news">
@@ -490,74 +490,74 @@
         <div class="news">
           <article class="news-card reveal" data-cat="vuln">
             <div class="news-card__visual" aria-hidden="true">
-              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="16" width="40" height="16" rx="3"/><path d="M10 22h3M16 22h3M22 22h3M28 22h3"/><path d="M10 27h3M16 27h3M22 27h3M28 27h3"/><circle cx="38" cy="24.5" r="1.6"/><path d="M14 16v-5M24 16v-5M34 16v-5"/></svg></span>
-              <span class="news-card__id"><b>CVE-2026-123890</b><small>VMware vCenter · VMSA-2026-0009</small></span>
+              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="28" rx="3"/><path d="M6 19h36M6 28h36M18 10v9M30 19v9M18 28v10"/><path d="M38 6l4 4M42 6l-4 4"/></svg></span>
+              <span class="news-card__id"><b>CVE-2026-136716</b><small>Drupal core · installer</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Vulnerability · Virtualization</span><span class="sev sev--crit">Exploited</span></div>
-            <h3>VMware vCenter: an authentication bypass exploited since September</h3>
-            <p>Broadcom released an emergency patch with no available workaround. According to Mandiant and Google, the China-linked group Armory Castle (UNC5221) was already exploiting it to steal the directory database and SAML signing keys.</p>
-            <div class="news-card__take"><strong>My take</strong>vCenter should stay on an isolated management network. After patching, rotate the SAML keys and hunt for abnormal administrator sessions in the SIEM.</div>
-            <a class="link" href="https://www.bleepingcomputer.com/news/security/vmware-patches-vcenter-zero-day-exploited-in-attacks-since-september/" target="_blank" rel="noopener noreferrer">BleepingComputer · Nov 19, 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Vulnerability · Web</span><span class="sev sev--crit">Exploited</span></div>
+            <h3>Drupal: an installer flaw lets attackers take over websites</h3>
+            <p>Drupal reports exploitation of a flaw affecting sites whose install.php file remained reachable after the “Fail2Install” fix. Versions 11.4.14, 11.3.23 and 10.6.23 fix the issue, but end-of-life branches will receive no patch.</p>
+            <div class="news-card__take"><strong>My take</strong>Update, block access to install.php, then check the logs for any change to the main administrator account (user 1) and reset its password.</div>
+            <a class="link" href="https://thehackernews.com/2026/11/drupal-warns-of-new-highly-critical.html" target="_blank" rel="noopener noreferrer">The Hacker News · Nov 26, 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-delay="1" data-cat="vuln">
             <div class="news-card__visual" aria-hidden="true">
-              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="28" rx="3"/><path d="M6 19h36M6 28h36M18 10v9M30 19v9M18 28v10"/><path d="M38 6l4 4M42 6l-4 4"/></svg></span>
-              <span class="news-card__id"><b>CVE-2026-114938</b><small>Java4Shell · OpenJDK Base64</small></span>
+              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="16" width="40" height="16" rx="3"/><path d="M10 22h3M16 22h3M22 22h3M28 22h3"/><path d="M10 27h3M16 27h3M22 27h3M28 27h3"/><circle cx="38" cy="24.5" r="1.6"/><path d="M14 16v-5M24 16v-5M34 16v-5"/></svg></span>
+              <span class="news-card__id"><b>CVE-2026-131914</b><small>ASP.NET · Idunno.AntiCsrf</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Vulnerability · Java</span><span class="sev sev--high">Critical</span></div>
-            <h3>Java4Shell: CERT-FR warns of a flaw in OpenJDK's Base64 decoder</h3>
-            <p>The flaw can lead to denial of service, or even code execution under certain conditions (Java SE 17 to 27, CPUs with AVX-512 VBMI). Keycloak, Jenkins, Jira and Elasticsearch all rely on OpenJDK.</p>
-            <div class="news-card__take"><strong>My take</strong>No confirmed exploitation, but the attack surface is huge: inventory exposed JVMs, patch and restart services, containers included.</div>
-            <a class="link" href="https://armees.com/java4shell-cve-2026-114938-alerte-anssi-infrastructures-critiques-18-novembre-2026/" target="_blank" rel="noopener noreferrer">Armées.com, via CERT-FR · Nov 18, 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Vulnerability · .NET</span><span class="sev sev--crit">Exploited</span></div>
+            <h3>ASP.NET: an abandoned anti-CSRF library exploited to run code</h3>
+            <p>A deserialization flaw (CVSS 9.3) in the Idunno.AntiCsrf library allows unauthenticated code execution. Mandiant has observed attacks, and no patch will come: the project has not been maintained since 2008.</p>
+            <div class="news-card__take"><strong>My take</strong>Search the application estate for the DLL and replace it with ASP.NET's native anti-forgery mechanism. In the meantime, filter through the WAF and, if in doubt, rotate the machineKey.</div>
+            <a class="link" href="https://thehackernews.com/2026/11/hackers-exploit-critical-aspnet-anti.html" target="_blank" rel="noopener noreferrer">The Hacker News · Nov 23, 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-delay="2" data-cat="threat">
             <div class="news-card__visual" aria-hidden="true">
               <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="6" width="20" height="36" rx="4"/><path d="M21 37h6"/><circle cx="24" cy="20" r="6"/><path d="M24 11v4M24 25v4M15 20h4M29 20h4"/></svg></span>
-              <span class="news-card__id"><b>178 sites</b><small>Optimizely · CNN, BBC, Zoom</small></span>
+              <span class="news-card__id"><b>7,609 repos</b><small>PolinRider · North Korea</small></span>
             </div>
             <div class="news-card__meta"><span class="news-card__cat">Threat · Supply chain</span><span class="sev sev--high">Campaign</span></div>
-            <h3>Optimizely: malicious code injected into at least 178 websites</h3>
-            <p>Through the Optimizely platform, attackers inserted a script into sites such as CNN, BBC and Zoom to steal card numbers and swap crypto wallet addresses.</p>
-            <div class="news-card__take"><strong>My take</strong>A third-party script has the same rights as the site's own code: a strict CSP and Subresource Integrity (SRI) checks greatly reduce this risk.</div>
-            <a class="link" href="https://latestincyber.substack.com/p/cyberattack-sunday-nov-15th-21st" target="_blank" rel="noopener noreferrer">Latest in Cyber · Nov 22, 2026 ↗</a>
+            <h3>PolinRider: over 7,600 GitHub repositories poisoned by a North Korea-linked group</h3>
+            <p>Using stolen GitHub tokens, the attackers rewrite developers' commits to hide a Python loader, which fetches its payload through Ethereum transactions. Initial access often comes through fake job offers.</p>
+            <div class="news-card__take"><strong>My take</strong>Require signed commits and branch protection, limit token lifetimes and monitor unusual force-pushes in GitHub audit logs.</div>
+            <a class="link" href="https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html" target="_blank" rel="noopener noreferrer">The Hacker News · Nov 26, 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-cat="threat">
             <div class="news-card__visual" aria-hidden="true">
               <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="22" width="24" height="18" rx="3"/><path d="M17 22v-6a7 7 0 0 1 14 0v6"/><path d="M24 29v4"/><path d="M4 8h10M4 13h7M34 8h10M37 13h7" stroke-dasharray="2 2"/></svg></span>
-              <span class="news-card__id"><b>BO Team</b><small>Log4Shell · vCenter</small></span>
+              <span class="news-card__id"><b>AuditTeam</b><small>OpsAgent · Senegal</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Threat · APT</span><span class="sev sev--high">Campaign</span></div>
-            <h3>BO Team: months inside a Russian software vendor via Log4Shell</h3>
-            <p>According to Kaspersky, the group got in through Log4Shell on an unpatched VMware vCenter server, then compromised the vendor's code-signing server.</p>
-            <div class="news-card__take"><strong>My take</strong>A 2021 flaw is still enough: patch management and protecting signing keys (HSM, restricted access) remain priorities.</div>
-            <a class="link" href="https://latestincyber.substack.com/p/cyberattack-sunday-nov-15th-21st" target="_blank" rel="noopener noreferrer">Latest in Cyber · Nov 22, 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Threat · Ransomware</span><span class="sev sev--high">Campaign</span></div>
+            <h3>AuditTeam: a ransomware group with victims as far as Senegal</h3>
+            <p>Kaspersky describes a group active from January to October 2026 in at least seven countries, including Senegal. Its OpsAgent tool pulls its server address from a public GitHub repository and loads a signed driver to stop about 220 security processes.</p>
+            <div class="news-card__take"><strong>My take</strong>A signed driver is not necessarily safe: enable Microsoft's vulnerable driver blocklist and alert in the SIEM when the EDR stops abruptly or shadow copies are deleted.</div>
+            <a class="link" href="https://www.kaspersky.com/about/press-releases/kaspersky-uncovers-auditteam-ransomware-campaign-spanning-europe-asia-and-africa" target="_blank" rel="noopener noreferrer">Kaspersky · Nov 18, 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-delay="1" data-cat="reg">
             <div class="news-card__visual" aria-hidden="true">
               <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 5H13a3 3 0 0 0-3 3v32a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3V15z"/><path d="M28 5v10h10"/><path d="M17 27l5 5 9-10"/></svg></span>
-              <span class="news-card__id"><b>Resilience Act</b><small>464 votes to 64</small></span>
+              <span class="news-card__id"><b>Quantum Act</b><small>European Commission · PQC</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Regulation · France</span><span class="sev sev--info">NIS2</span></div>
-            <h3>NIS2: the French National Assembly passes the Resilience bill</h3>
-            <p>On November 17, 2026, deputies adopted the bill transposing NIS2, DORA and the CER directive. A joint committee may still be convened, as the Senate and Assembly versions differ.</p>
-            <div class="news-card__take"><strong>My take</strong>Entry into force is getting closer for thousands of entities: now is the time to map assets and formalize incident detection and response.</div>
-            <a class="link" href="https://www.leto.legal/news/nis-2-loi-resilience-adoptee-assemblee-464-voix-17-novembre-2026" target="_blank" rel="noopener noreferrer">Leto · Nov 17, 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Regulation · EU</span><span class="sev sev--info">Proposal</span></div>
+            <h3>Quantum Act: Brussels wants to speed up post-quantum cryptography</h3>
+            <p>Presented on November 25, 2026, the text would require public buyers in key sectors to use systems that resist quantum computers. It still has to be examined by the European Parliament and the member states.</p>
+            <div class="news-card__take"><strong>My take</strong>Without waiting for adoption, it is worth inventorying the encryption algorithms in use (VPN, PKI, TLS) and aiming for crypto-agility so a migration remains possible.</div>
+            <a class="link" href="https://thenextweb.com/news/the-eu-quantum-act-todays-launch" target="_blank" rel="noopener noreferrer">The Next Web · Nov 25, 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-delay="2" data-cat="event">
             <div class="news-card__visual" aria-hidden="true">
               <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="32" rx="4"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M13 27h4M22 27h4M31 27h4M13 34h4M22 34h4"/></svg></span>
-              <span class="news-card__id"><b>Dec 4 → 5</b><small>Dakar · ICS/SCADA CTF</small></span>
+              <span class="news-card__id"><b>Dec 17 → 18</b><small>Dakar · King Fahd Palace</small></span>
             </div>
             <div class="news-card__meta"><span class="news-card__cat">Event · Calendar</span><span class="sev sev--info">December</span></div>
-            <h3>Nuit du Hack Dakar 2026: an all-night CTF with an industrial systems category</h3>
-            <p>The second edition runs from December 4 at 8 p.m. to December 5 at 7 a.m. at Swiss UMEF University in Dakar, with up to 250 competitors expected.</p>
-            <div class="news-card__take"><strong>My take</strong>The ICS/SCADA category is a good chance to practice industrial security, a field still rare in training programs.</div>
-            <a class="link" href="https://www.socialnetlink.org/2026/11/20/nuit-du-hack-dakar-2026-cybersecurity-ctf/" target="_blank" rel="noopener noreferrer">Socialnetlink · Nov 20, 2026 ↗</a>
+            <h3>SIPEN Dakar 2026: cybersecurity at the heart of the digital trade show</h3>
+            <p>Organized by OPTIC alongside the CNP's Assises de l'Entreprise, the 9th edition will focus on cybersecurity and digital trust as conditions for sovereignty in Africa.</p>
+            <div class="news-card__take"><strong>My take</strong>A useful event to follow the place of cybersecurity in West African digital policy and to meet local players.</div>
+            <a class="link" href="https://www.osiris.sn/sipen-dakar-2026-la-cybersecurite-et-la-confiance-numerique-au-coeur-des.html" target="_blank" rel="noopener noreferrer">OSIRIS · Oct 29, 2026 ↗</a>
           </article>
         </div>
 

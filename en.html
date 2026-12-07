@@ -476,7 +476,7 @@
             <h2>Cyber news, from a defender's view.</h2>
             <p>Every week I follow exploited vulnerabilities, attack campaigns and regulation, along with my takeaways as a defender.</p>
           </div>
-          <span class="watch__updated reveal">Updated: November 30, 2026</span>
+          <span class="watch__updated reveal">Updated: December 7, 2026</span>
         </div>
 
         <div class="filters reveal" role="group" aria-label="Filter the news">
@@ -490,74 +490,74 @@
         <div class="news">
           <article class="news-card reveal" data-cat="vuln">
             <div class="news-card__visual" aria-hidden="true">
-              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="28" rx="3"/><path d="M6 19h36M6 28h36M18 10v9M30 19v9M18 28v10"/><path d="M38 6l4 4M42 6l-4 4"/></svg></span>
-              <span class="news-card__id"><b>CVE-2026-136716</b><small>Drupal core · installer</small></span>
+              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="22" width="24" height="18" rx="3"/><path d="M17 22v-6a7 7 0 0 1 14 0v6"/><path d="M24 29v4"/><path d="M4 8h10M4 13h7M34 8h10M37 13h7" stroke-dasharray="2 2"/></svg></span>
+              <span class="news-card__id"><b>CVE-2026-139934</b><small>Azure API Management · Classic</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Vulnerability · Web</span><span class="sev sev--crit">Exploited</span></div>
-            <h3>Drupal: an installer flaw lets attackers take over websites</h3>
-            <p>Drupal reports exploitation of a flaw affecting sites whose install.php file remained reachable after the “Fail2Install” fix. Versions 11.4.14, 11.3.23 and 10.6.23 fix the issue, but end-of-life branches will receive no patch.</p>
-            <div class="news-card__take"><strong>My take</strong>Update, block access to install.php, then check the logs for any change to the main administrator account (user 1) and reset its password.</div>
-            <a class="link" href="https://thehackernews.com/2026/11/drupal-warns-of-new-highly-critical.html" target="_blank" rel="noopener noreferrer">The Hacker News · Nov 26, 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Vulnerability · Cloud</span><span class="sev sev--crit">Exploited</span></div>
+            <h3>Azure API Management: an authorization flaw exploited to reach secrets</h3>
+            <p>Rated 9.8, the flaw lets an unauthenticated attacker run administrative operations, including secrets management, on APIM Classic tiers. Microsoft fixed the platform on November 19 and CISA added it to the KEV catalog on December 4 after attacks were confirmed.</p>
+            <div class="news-card__take"><strong>My take</strong>Microsoft applies the fix, but not the cleanup: rotate every secret stored in APIM and in the linked Key Vault, then review activity logs and Entra service principal sign-ins.</div>
+            <a class="link" href="https://cyberpress.org/cisa-critical-microsoft-azure-flaw/" target="_blank" rel="noopener noreferrer">Cyberpress · Dec 7, 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-delay="1" data-cat="vuln">
             <div class="news-card__visual" aria-hidden="true">
-              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="16" width="40" height="16" rx="3"/><path d="M10 22h3M16 22h3M22 22h3M28 22h3"/><path d="M10 27h3M16 27h3M22 27h3M28 27h3"/><circle cx="38" cy="24.5" r="1.6"/><path d="M14 16v-5M24 16v-5M34 16v-5"/></svg></span>
-              <span class="news-card__id"><b>CVE-2026-131914</b><small>ASP.NET · Idunno.AntiCsrf</small></span>
+              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="28" rx="3"/><path d="M6 19h36M6 28h36M18 10v9M30 19v9M18 28v10"/><path d="M38 6l4 4M42 6l-4 4"/></svg></span>
+              <span class="news-card__id"><b>CVE-2026-139281</b><small>Linux kernel · Netfilter IPv6</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Vulnerability · .NET</span><span class="sev sev--crit">Exploited</span></div>
-            <h3>ASP.NET: an abandoned anti-CSRF library exploited to run code</h3>
-            <p>A deserialization flaw (CVSS 9.3) in the Idunno.AntiCsrf library allows unauthenticated code execution. Mandiant has observed attacks, and no patch will come: the project has not been maintained since 2008.</p>
-            <div class="news-card__take"><strong>My take</strong>Search the application estate for the DLL and replace it with ASP.NET's native anti-forgery mechanism. In the meantime, filter through the WAF and, if in doubt, rotate the machineKey.</div>
-            <a class="link" href="https://thehackernews.com/2026/11/hackers-exploit-critical-aspnet-anti.html" target="_blank" rel="noopener noreferrer">The Hacker News · Nov 23, 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Vulnerability · Linux</span><span class="sev sev--high">Critical</span></div>
+            <h3>Linux: a 21-year-old flaw lets attackers bypass the firewall over IPv6</h3>
+            <p>Reported by an ANSSI researcher, a bug in IPv6 fragment reassembly misleads connection tracking (conntrack), which allows filtering rules to be bypassed remotely. The kernel is fixed upstream and distributions are preparing their updates.</p>
+            <div class="news-card__take"><strong>My take</strong>Deploy kernel updates as soon as they are released and, until then, disable IPv6 on servers that do not need it. On the IDS side, watch for fragmented IPv6 packets with unusually long extension headers.</div>
+            <a class="link" href="https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/" target="_blank" rel="noopener noreferrer">BleepingComputer · Dec 3, 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-delay="2" data-cat="threat">
             <div class="news-card__visual" aria-hidden="true">
-              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="6" width="20" height="36" rx="4"/><path d="M21 37h6"/><circle cx="24" cy="20" r="6"/><path d="M24 11v4M24 25v4M15 20h4M29 20h4"/></svg></span>
-              <span class="news-card__id"><b>7,609 repos</b><small>PolinRider · North Korea</small></span>
+              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="16" width="40" height="16" rx="3"/><path d="M10 22h3M16 22h3M22 22h3M28 22h3"/><path d="M10 27h3M16 27h3M22 27h3M28 27h3"/><circle cx="38" cy="24.5" r="1.6"/><path d="M14 16v-5M24 16v-5M34 16v-5"/></svg></span>
+              <span class="news-card__id"><b>TGR-STA-1128</b><small>Iran · water and energy</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Threat · Supply chain</span><span class="sev sev--high">Campaign</span></div>
-            <h3>PolinRider: over 7,600 GitHub repositories poisoned by a North Korea-linked group</h3>
-            <p>Using stolen GitHub tokens, the attackers rewrite developers' commits to hide a Python loader, which fetches its payload through Ethereum transactions. Initial access often comes through fake job offers.</p>
-            <div class="news-card__take"><strong>My take</strong>Require signed commits and branch protection, limit token lifetimes and monitor unusual force-pushes in GitHub audit logs.</div>
-            <a class="link" href="https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html" target="_blank" rel="noopener noreferrer">The Hacker News · Nov 26, 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Threat · ICS/OT</span><span class="sev sev--high">Campaign</span></div>
+            <h3>Iran-linked hackers go after water and energy controllers</h3>
+            <p>Unit 42 describes a group tied to the Revolutionary Guards that connects to Internet-exposed PLCs in the US and the UK over legitimate industrial protocols, in order to extract or modify their logic and tamper with supervision screens.</p>
+            <div class="news-card__take"><strong>My take</strong>No PLC should be reachable from the Internet: segment the OT network, enforce remote access through a bastion and alert on any program change outside maintenance windows.</div>
+            <a class="link" href="https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html" target="_blank" rel="noopener noreferrer">The Hacker News · Dec 3, 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-cat="threat">
             <div class="news-card__visual" aria-hidden="true">
-              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="22" width="24" height="18" rx="3"/><path d="M17 22v-6a7 7 0 0 1 14 0v6"/><path d="M24 29v4"/><path d="M4 8h10M4 13h7M34 8h10M37 13h7" stroke-dasharray="2 2"/></svg></span>
-              <span class="news-card__id"><b>AuditTeam</b><small>OpsAgent · Senegal</small></span>
+              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="6" width="20" height="36" rx="4"/><path d="M21 37h6"/><circle cx="24" cy="20" r="6"/><path d="M24 11v4M24 25v4M15 20h4M29 20h4"/></svg></span>
+              <span class="news-card__id"><b>80,409 commands</b><small>GitDoor · Asia and Africa</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Threat · Ransomware</span><span class="sev sev--high">Campaign</span></div>
-            <h3>AuditTeam: a ransomware group with victims as far as Senegal</h3>
-            <p>Kaspersky describes a group active from January to October 2026 in at least seven countries, including Senegal. Its OpsAgent tool pulls its server address from a public GitHub repository and loads a signed driver to stop about 220 security processes.</p>
-            <div class="news-card__take"><strong>My take</strong>A signed driver is not necessarily safe: enable Microsoft's vulnerable driver blocklist and alert in the SIEM when the EDR stops abruptly or shadow copies are deleted.</div>
-            <a class="link" href="https://www.kaspersky.com/about/press-releases/kaspersky-uncovers-auditteam-ransomware-campaign-spanning-europe-asia-and-africa" target="_blank" rel="noopener noreferrer">Kaspersky · Nov 18, 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Threat · Espionage</span><span class="sev sev--high">Campaign</span></div>
+            <h3>GitDoor: a spy drives its implants through GitHub commit history</h3>
+            <p>A Chinese-speaking operator used around a hundred GitHub repositories as a command server against government bodies, notably in Asia and Africa. The targeted data covers diplomacy, defense, credentials and messaging apps such as Signal or WhatsApp.</p>
+            <div class="news-card__take"><strong>My take</strong>Traffic to GitHub often goes unchecked: alert in the SIEM on GitHub API access from servers or unusual processes (PowerShell, unknown binaries) and restrict these flows to the proxy.</div>
+            <a class="link" href="https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html" target="_blank" rel="noopener noreferrer">The Hacker News · Dec 4, 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-delay="1" data-cat="reg">
             <div class="news-card__visual" aria-hidden="true">
               <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 5H13a3 3 0 0 0-3 3v32a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3V15z"/><path d="M28 5v10h10"/><path d="M17 27l5 5 9-10"/></svg></span>
-              <span class="news-card__id"><b>Quantum Act</b><small>European Commission · PQC</small></span>
+              <span class="news-card__id"><b>ANSSI opinion</b><small>AI · post-quantum</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Regulation · EU</span><span class="sev sev--info">Proposal</span></div>
-            <h3>Quantum Act: Brussels wants to speed up post-quantum cryptography</h3>
-            <p>Presented on November 25, 2026, the text would require public buyers in key sectors to use systems that resist quantum computers. It still has to be examined by the European Parliament and the member states.</p>
-            <div class="news-card__take"><strong>My take</strong>Without waiting for adoption, it is worth inventorying the encryption algorithms in use (VPN, PKI, TLS) and aiming for crypto-agility so a migration remains possible.</div>
-            <a class="link" href="https://thenextweb.com/news/the-eu-quantum-act-todays-launch" target="_blank" rel="noopener noreferrer">The Next Web · Nov 25, 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Regulation · France</span><span class="sev sev--info">Opinion</span></div>
+            <h3>AI and cryptography: ANSSI keeps the 2030 post-quantum deadline</h3>
+            <p>After research published on December 1 on lattice-based cryptography, ANSSI considers that there is no immediate operational threat. It keeps the goal of migrating sensitive systems by the end of 2030, with qualification requirements from 2027 for the most critical products.</p>
+            <div class="news-card__take"><strong>My take</strong>No reason to pause projects: keep up the cryptographic inventory, favor hybrid schemes and ask suppliers for their post-quantum roadmap.</div>
+            <a class="link" href="https://www.lemondeinformatique.fr/cybersecurite-conformite/ia-et-cryptographie-l-anssi-maintient-le-cap-sur-2030" target="_blank" rel="noopener noreferrer">Le Monde Informatique · Dec 4, 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-delay="2" data-cat="event">
             <div class="news-card__visual" aria-hidden="true">
               <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="32" rx="4"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M13 27h4M22 27h4M31 27h4M13 34h4M22 34h4"/></svg></span>
-              <span class="news-card__id"><b>Dec 17 → 18</b><small>Dakar · King Fahd Palace</small></span>
+              <span class="news-card__id"><b>Mar 9 → 11</b><small>Lille · Grand Palais</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Event · Calendar</span><span class="sev sev--info">December</span></div>
-            <h3>SIPEN Dakar 2026: cybersecurity at the heart of the digital trade show</h3>
-            <p>Organized by OPTIC alongside the CNP's Assises de l'Entreprise, the 9th edition will focus on cybersecurity and digital trust as conditions for sovereignty in Africa.</p>
-            <div class="news-card__take"><strong>My take</strong>A useful event to follow the place of cybersecurity in West African digital policy and to meet local players.</div>
-            <a class="link" href="https://www.osiris.sn/sipen-dakar-2026-la-cybersecurite-et-la-confiance-numerique-au-coeur-des.html" target="_blank" rel="noopener noreferrer">OSIRIS · Oct 29, 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Event · Calendar</span><span class="sev sev--info">March 2027</span></div>
+            <h3>FIC 2027: applications open for the Hauts-de-France pavilion</h3>
+            <p>The International Cybersecurity Forum will take place in Lille from March 9 to 11, 2027. Cyber micro-businesses, SMEs and start-ups from Hauts-de-France can apply for the regional pavilion until noon on December 11.</p>
+            <div class="news-card__take"><strong>My take</strong>A leading European event for defensive security: a chance to compare SOC and SIEM solutions on the market and to meet recruiters.</div>
+            <a class="link" href="https://hdf.campuscyber.fr/wp-content/uploads/2026/11/FIC-2027_Dossier-inscription_VF.pdf" target="_blank" rel="noopener noreferrer">Campus Cyber Hauts-de-France · Nov 2026 ↗</a>
           </article>
         </div>
 

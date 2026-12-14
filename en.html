@@ -476,7 +476,7 @@
             <h2>Cyber news, from a defender's view.</h2>
             <p>Every week I follow exploited vulnerabilities, attack campaigns and regulation, along with my takeaways as a defender.</p>
           </div>
-          <span class="watch__updated reveal">Updated: December 7, 2026</span>
+          <span class="watch__updated reveal">Updated: December 14, 2026</span>
         </div>
 
         <div class="filters reveal" role="group" aria-label="Filter the news">
@@ -490,74 +490,74 @@
         <div class="news">
           <article class="news-card reveal" data-cat="vuln">
             <div class="news-card__visual" aria-hidden="true">
-              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="22" width="24" height="18" rx="3"/><path d="M17 22v-6a7 7 0 0 1 14 0v6"/><path d="M24 29v4"/><path d="M4 8h10M4 13h7M34 8h10M37 13h7" stroke-dasharray="2 2"/></svg></span>
-              <span class="news-card__id"><b>CVE-2026-139934</b><small>Azure API Management · Classic</small></span>
+              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="16" width="40" height="16" rx="3"/><path d="M10 22h3M16 22h3M22 22h3M28 22h3"/><path d="M10 27h3M16 27h3M22 27h3M28 27h3"/><circle cx="38" cy="24.5" r="1.6"/><path d="M14 16v-5M24 16v-5M34 16v-5"/></svg></span>
+              <span class="news-card__id"><b>CVE-2026-142748</b><small>ASP.NET · “NemesIIS”</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Vulnerability · Cloud</span><span class="sev sev--crit">Exploited</span></div>
-            <h3>Azure API Management: an authorization flaw exploited to reach secrets</h3>
-            <p>Rated 9.8, the flaw lets an unauthenticated attacker run administrative operations, including secrets management, on APIM Classic tiers. Microsoft fixed the platform on November 19 and CISA added it to the KEV catalog on December 4 after attacks were confirmed.</p>
-            <div class="news-card__take"><strong>My take</strong>Microsoft applies the fix, but not the cleanup: rotate every secret stored in APIM and in the linked Key Vault, then review activity logs and Entra service principal sign-ins.</div>
-            <a class="link" href="https://cyberpress.org/cisa-critical-microsoft-azure-flaw/" target="_blank" rel="noopener noreferrer">Cyberpress · Dec 7, 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Vulnerability · Windows</span><span class="sev sev--crit">Exploited</span></div>
+            <h3>NemesIIS: a .NET flaw mass-exploited against IIS servers</h3>
+            <p>This unauthenticated remote code execution affects Windows servers running ASP.NET, including in default configurations. CERT-FR reports active exploitation, and Huntress counted more than 3,200 affected servers as of December 10.</p>
+            <div class="news-card__take"><strong>My take</strong>Urgently apply Microsoft's December fixes on exposed IIS servers. If in doubt, renew the ASP.NET machineKeys: an attacker who holds them can come back even after patching. On the Suricata side, add the signatures published by VulnCheck.</div>
+            <a class="link" href="https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-020" target="_blank" rel="noopener noreferrer">CERT-FR · Dec 11, 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-delay="1" data-cat="vuln">
             <div class="news-card__visual" aria-hidden="true">
-              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="28" rx="3"/><path d="M6 19h36M6 28h36M18 10v9M30 19v9M18 28v10"/><path d="M38 6l4 4M42 6l-4 4"/></svg></span>
-              <span class="news-card__id"><b>CVE-2026-139281</b><small>Linux kernel · Netfilter IPv6</small></span>
+              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="22" width="24" height="18" rx="3"/><path d="M17 22v-6a7 7 0 0 1 14 0v6"/><path d="M24 29v4"/><path d="M4 8h10M4 13h7M34 8h10M37 13h7" stroke-dasharray="2 2"/></svg></span>
+              <span class="news-card__id"><b>CVE-2026-145693</b><small>Exchange Server SE · OWA</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Vulnerability · Linux</span><span class="sev sev--high">Critical</span></div>
-            <h3>Linux: a 21-year-old flaw lets attackers bypass the firewall over IPv6</h3>
-            <p>Reported by an ANSSI researcher, a bug in IPv6 fragment reassembly misleads connection tracking (conntrack), which allows filtering rules to be bypassed remotely. The kernel is fixed upstream and distributions are preparing their updates.</p>
-            <div class="news-card__take"><strong>My take</strong>Deploy kernel updates as soon as they are released and, until then, disable IPv6 on servers that do not need it. On the IDS side, watch for fragmented IPv6 packets with unusually long extension headers.</div>
-            <a class="link" href="https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/" target="_blank" rel="noopener noreferrer">BleepingComputer · Dec 3, 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Vulnerability · Email</span><span class="sev sev--crit">Exploited</span></div>
+            <h3>Exchange Server SE: an XSS flaw exploited before a patch is out</h3>
+            <p>An unauthenticated attacker can run code in the browser of a user who opens a booby-trapped email in Outlook Web Access. Microsoft says the flaw is exploited; the fix had not yet been released when CERT-FR issued its alert.</p>
+            <div class="news-card__take"><strong>My take</strong>Check that the Exchange Emergency Mitigation Service (EEMS) is active with Microsoft's health-check script, and apply the mitigation manually on isolated servers. Exchange 2016 and 2019, now out of support, should be treated as vulnerable.</div>
+            <a class="link" href="https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-019/" target="_blank" rel="noopener noreferrer">CERT-FR · Dec 7, 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-delay="2" data-cat="threat">
             <div class="news-card__visual" aria-hidden="true">
-              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="16" width="40" height="16" rx="3"/><path d="M10 22h3M16 22h3M22 22h3M28 22h3"/><path d="M10 27h3M16 27h3M22 27h3M28 27h3"/><circle cx="38" cy="24.5" r="1.6"/><path d="M14 16v-5M24 16v-5M34 16v-5"/></svg></span>
-              <span class="news-card__id"><b>TGR-STA-1128</b><small>Iran · water and energy</small></span>
+              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="28" rx="3"/><path d="M6 19h36M6 28h36M18 10v9M30 19v9M18 28v10"/><path d="M38 6l4 4M42 6l-4 4"/></svg></span>
+              <span class="news-card__id"><b>8 plugins</b><small>WordPress · ExtendThemes</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Threat · ICS/OT</span><span class="sev sev--high">Campaign</span></div>
-            <h3>Iran-linked hackers go after water and energy controllers</h3>
-            <p>Unit 42 describes a group tied to the Revolutionary Guards that connects to Internet-exposed PLCs in the US and the UK over legitimate industrial protocols, in order to extract or modify their logic and tamper with supervision screens.</p>
-            <div class="news-card__take"><strong>My take</strong>No PLC should be reachable from the Internet: segment the OT network, enforce remote access through a bastion and alert on any program change outside maintenance windows.</div>
-            <a class="link" href="https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html" target="_blank" rel="noopener noreferrer">The Hacker News · Dec 3, 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Threat · Supply chain</span><span class="sev sev--high">Campaign</span></div>
+            <h3>WordPress: plugin notification feeds hijacked to create hidden admins</h3>
+            <p>Attackers injected JavaScript into the notifications that vendor ExtendThemes pushes to eight plugins, including Kubio. When the dashboard is opened, the script creates a hidden administrator account and installs a fake cache plugin, without changing the plugins' code.</p>
+            <div class="news-card__take"><strong>My take</strong>File integrity monitoring of plugins is not enough here: audit the administrator list and the mu-plugins folder, update the plugins, then change passwords and invalidate every admin session.</div>
+            <a class="link" href="https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html" target="_blank" rel="noopener noreferrer">The Hacker News · Dec 9, 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-cat="threat">
             <div class="news-card__visual" aria-hidden="true">
               <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="6" width="20" height="36" rx="4"/><path d="M21 37h6"/><circle cx="24" cy="20" r="6"/><path d="M24 11v4M24 25v4M15 20h4M29 20h4"/></svg></span>
-              <span class="news-card__id"><b>80,409 commands</b><small>GitDoor · Asia and Africa</small></span>
+              <span class="news-card__id"><b>ClickFix</b><small>OpenCode AI agent · crypto</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Threat · Espionage</span><span class="sev sev--high">Campaign</span></div>
-            <h3>GitDoor: a spy drives its implants through GitHub commit history</h3>
-            <p>A Chinese-speaking operator used around a hundred GitHub repositories as a command server against government bodies, notably in Asia and Africa. The targeted data covers diplomacy, defense, credentials and messaging apps such as Signal or WhatsApp.</p>
-            <div class="news-card__take"><strong>My take</strong>Traffic to GitHub often goes unchecked: alert in the SIEM on GitHub API access from servers or unusual processes (PowerShell, unknown binaries) and restrict these flows to the proxy.</div>
-            <a class="link" href="https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html" target="_blank" rel="noopener noreferrer">The Hacker News · Dec 4, 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Threat · Endpoint</span><span class="sev sev--high">Campaign</span></div>
+            <h3>A fake CAPTCHA turns the OpenCode AI coding agent into a theft tool</h3>
+            <p>According to Microsoft, a fake reCAPTCHA leads the victim to paste a PowerShell command that installs a malicious browser extension and the OpenCode agent. The agent then receives instructions from the attacker to collect Chrome and Edge cookies.</p>
+            <div class="news-card__take"><strong>My take</strong>Alert in the SIEM on PowerShell commands launched from the Run dialog (RunMRU key) and on recently created scheduled tasks. Restrict extensions to an allowlist and train users: no legitimate site asks you to paste a command.</div>
+            <a class="link" href="https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html" target="_blank" rel="noopener noreferrer">The Hacker News · Dec 10, 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-delay="1" data-cat="reg">
             <div class="news-card__visual" aria-hidden="true">
               <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 5H13a3 3 0 0 0-3 3v32a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3V15z"/><path d="M28 5v10h10"/><path d="M17 27l5 5 9-10"/></svg></span>
-              <span class="news-card__id"><b>ANSSI opinion</b><small>AI · post-quantum</small></span>
+              <span class="news-card__id"><b>Résilience Act</b><small>NIS 2 · DORA · CER</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Regulation · France</span><span class="sev sev--info">Opinion</span></div>
-            <h3>AI and cryptography: ANSSI keeps the 2030 post-quantum deadline</h3>
-            <p>After research published on December 1 on lattice-based cryptography, ANSSI considers that there is no immediate operational threat. It keeps the goal of migrating sensitive systems by the end of 2030, with qualification requirements from 2027 for the most critical products.</p>
-            <div class="news-card__take"><strong>My take</strong>No reason to pause projects: keep up the cryptographic inventory, favor hybrid schemes and ask suppliers for their post-quantum roadmap.</div>
-            <a class="link" href="https://www.lemondeinformatique.fr/cybersecurite-conformite/ia-et-cryptographie-l-anssi-maintient-le-cap-sur-2030" target="_blank" rel="noopener noreferrer">Le Monde Informatique · Dec 4, 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Regulation · France</span><span class="sev sev--info">CMP deal</span></div>
+            <h3>NIS 2 and DORA: French MPs and senators agree on the Résilience bill</h3>
+            <p>The joint committee (CMP) reached an agreement on December 10 on the bill transposing NIS 2, DORA and CER. More than 15,000 entities could fall within scope, with registration with ANSSI and notification of significant incidents; a final vote by both chambers is still required.</p>
+            <div class="news-card__take"><strong>My take</strong>Without waiting for the decrees, organizations in scope can prepare cyber governance, the incident notification procedure and the centralized logging needed to meet its deadlines.</div>
+            <a class="link" href="https://www.lemondeinformatique.fr/cybersecurite-conformite/nis-2-et-dora-un-accord-parlementaire-debloque-la-transposition-francaise" target="_blank" rel="noopener noreferrer">Le Monde Informatique · Dec 11, 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-delay="2" data-cat="event">
             <div class="news-card__visual" aria-hidden="true">
               <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="32" rx="4"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M13 27h4M22 27h4M31 27h4M13 34h4M22 34h4"/></svg></span>
-              <span class="news-card__id"><b>Mar 9 → 11</b><small>Lille · Grand Palais</small></span>
+              <span class="news-card__id"><b>Jan 27 → 28</b><small>Paris · Espace Champerret</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Event · Calendar</span><span class="sev sev--info">March 2027</span></div>
-            <h3>FIC 2027: applications open for the Hauts-de-France pavilion</h3>
-            <p>The International Cybersecurity Forum will take place in Lille from March 9 to 11, 2027. Cyber micro-businesses, SMEs and start-ups from Hauts-de-France can apply for the regional pavilion until noon on December 11.</p>
-            <div class="news-card__take"><strong>My take</strong>A leading European event for defensive security: a chance to compare SOC and SIEM solutions on the market and to meet recruiters.</div>
-            <a class="link" href="https://hdf.campuscyber.fr/wp-content/uploads/2026/11/FIC-2027_Dossier-inscription_VF.pdf" target="_blank" rel="noopener noreferrer">Campus Cyber Hauts-de-France · Nov 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Event · Calendar</span><span class="sev sev--info">January 2027</span></div>
+            <h3>Cyber Show Paris 2027: the cyber and AI trade show returns in late January</h3>
+            <p>The 4th edition of this trade show will take place on January 27 and 28, 2027 at Espace Champerret. Organizers expect around 6,000 attendees, 85 talks and a new area dedicated to AI solution vendors.</p>
+            <div class="news-card__take"><strong>My take</strong>A good format to hear CISOs' field experience in one place and see how vendors are building AI into incident detection and response.</div>
+            <a class="link" href="https://www.agenda-tech.com/events/cyber-show-paris-2027" target="_blank" rel="noopener noreferrer">Agenda Tech · Dec 2026 ↗</a>
           </article>
         </div>
 

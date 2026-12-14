@@ -484,7 +484,7 @@
             <h2>L'actualité cyber, vue côté défense.</h2>
             <p>Je suis chaque semaine les vulnérabilités exploitées, les campagnes d'attaque et la réglementation, avec ce que j'en retiens en tant que défenseur.</p>
           </div>
-          <span class="watch__updated reveal">Mise à jour : 7 décembre 2026</span>
+          <span class="watch__updated reveal">Mise à jour : 14 décembre 2026</span>
         </div>
 
         <div class="filters reveal" role="group" aria-label="Filtrer la veille">
@@ -498,74 +498,74 @@
         <div class="news">
           <article class="news-card reveal" data-cat="vuln">
             <div class="news-card__visual" aria-hidden="true">
-              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="22" width="24" height="18" rx="3"/><path d="M17 22v-6a7 7 0 0 1 14 0v6"/><path d="M24 29v4"/><path d="M4 8h10M4 13h7M34 8h10M37 13h7" stroke-dasharray="2 2"/></svg></span>
-              <span class="news-card__id"><b>CVE-2026-139934</b><small>Azure API Management · Classic</small></span>
+              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="16" width="40" height="16" rx="3"/><path d="M10 22h3M16 22h3M22 22h3M28 22h3"/><path d="M10 27h3M16 27h3M22 27h3M28 27h3"/><circle cx="38" cy="24.5" r="1.6"/><path d="M14 16v-5M24 16v-5M34 16v-5"/></svg></span>
+              <span class="news-card__id"><b>CVE-2026-142748</b><small>ASP.NET · « NemesIIS »</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Vulnérabilité · Cloud</span><span class="sev sev--crit">Exploitée</span></div>
-            <h3>Azure API Management : une faille d'autorisation exploitée pour accéder aux secrets</h3>
-            <p>Notée 9,8, la faille permet à un attaquant non authentifié de lancer des opérations d'administration, gestion des secrets comprise, sur les offres Classic d'APIM. Microsoft a corrigé la plateforme le 19 novembre et la CISA l'a ajoutée au catalogue KEV le 4 décembre après confirmation d'attaques.</p>
-            <div class="news-card__take"><strong>Mon analyse</strong>Le correctif est appliqué par Microsoft, mais pas le nettoyage : faire tourner tous les secrets stockés dans APIM et ceux du Key Vault associé, puis examiner les journaux d'activité et les connexions des principaux de service Entra.</div>
-            <a class="link" href="https://cyberpress.org/cisa-critical-microsoft-azure-flaw/" target="_blank" rel="noopener noreferrer">Cyberpress · 7 déc. 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Vulnérabilité · Windows</span><span class="sev sev--crit">Exploitée</span></div>
+            <h3>NemesIIS : une faille .NET exploitée en masse contre les serveurs IIS</h3>
+            <p>Cette exécution de code à distance sans authentification touche les serveurs Windows qui font tourner ASP.NET, y compris en configuration par défaut. Le CERT-FR signale une exploitation active, et Huntress recensait plus de 3 200 serveurs touchés au 10 décembre.</p>
+            <div class="news-card__take"><strong>Mon analyse</strong>Appliquer en urgence les correctifs Microsoft de décembre sur les IIS exposés. En cas de doute, renouveler les machineKey ASP.NET : un attaquant qui les détient peut revenir même après correction. Côté Suricata, intégrer les signatures publiées par VulnCheck.</div>
+            <a class="link" href="https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-020" target="_blank" rel="noopener noreferrer">CERT-FR · 11 déc. 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-delay="1" data-cat="vuln">
             <div class="news-card__visual" aria-hidden="true">
-              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="28" rx="3"/><path d="M6 19h36M6 28h36M18 10v9M30 19v9M18 28v10"/><path d="M38 6l4 4M42 6l-4 4"/></svg></span>
-              <span class="news-card__id"><b>CVE-2026-139281</b><small>Noyau Linux · Netfilter IPv6</small></span>
+              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="22" width="24" height="18" rx="3"/><path d="M17 22v-6a7 7 0 0 1 14 0v6"/><path d="M24 29v4"/><path d="M4 8h10M4 13h7M34 8h10M37 13h7" stroke-dasharray="2 2"/></svg></span>
+              <span class="news-card__id"><b>CVE-2026-145693</b><small>Exchange Server SE · OWA</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Vulnérabilité · Linux</span><span class="sev sev--high">Critique</span></div>
-            <h3>Linux : une faille vieille de 21 ans permet de contourner le pare-feu en IPv6</h3>
-            <p>Signalée par un chercheur de l'ANSSI, une erreur dans le réassemblage des fragments IPv6 trompe le suivi de connexions (conntrack), ce qui permet de contourner à distance des règles de filtrage. Le noyau est corrigé en amont et les distributions préparent leurs mises à jour.</p>
-            <div class="news-card__take"><strong>Mon analyse</strong>Déployer les mises à jour du noyau dès leur publication et, d'ici là, désactiver IPv6 sur les serveurs qui n'en ont pas besoin. Côté IDS, surveiller les paquets IPv6 fragmentés aux en-têtes d'extension anormalement longs.</div>
-            <a class="link" href="https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/" target="_blank" rel="noopener noreferrer">BleepingComputer · 3 déc. 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Vulnérabilité · Messagerie</span><span class="sev sev--crit">Exploitée</span></div>
+            <h3>Exchange Server SE : une faille XSS exploitée avant la sortie du correctif</h3>
+            <p>Un attaquant non authentifié peut faire exécuter du code dans le navigateur d'un utilisateur qui ouvre un courriel piégé dans Outlook Web Access. Microsoft indique que la faille est exploitée ; le correctif n'était pas encore publié au moment de l'alerte du CERT-FR.</p>
+            <div class="news-card__take"><strong>Mon analyse</strong>Vérifier que le service de mitigation d'urgence d'Exchange (EEMS) est bien actif avec le script de contrôle Microsoft, et appliquer la mesure manuellement sur les serveurs isolés. Les Exchange 2016 et 2019, hors support, sont à considérer comme vulnérables.</div>
+            <a class="link" href="https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-019/" target="_blank" rel="noopener noreferrer">CERT-FR · 7 déc. 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-delay="2" data-cat="threat">
             <div class="news-card__visual" aria-hidden="true">
-              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="16" width="40" height="16" rx="3"/><path d="M10 22h3M16 22h3M22 22h3M28 22h3"/><path d="M10 27h3M16 27h3M22 27h3M28 27h3"/><circle cx="38" cy="24.5" r="1.6"/><path d="M14 16v-5M24 16v-5M34 16v-5"/></svg></span>
-              <span class="news-card__id"><b>TGR-STA-1128</b><small>Iran · eau et énergie</small></span>
+              <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="28" rx="3"/><path d="M6 19h36M6 28h36M18 10v9M30 19v9M18 28v10"/><path d="M38 6l4 4M42 6l-4 4"/></svg></span>
+              <span class="news-card__id"><b>8 extensions</b><small>WordPress · ExtendThemes</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Menace · ICS/OT</span><span class="sev sev--high">Campagne</span></div>
-            <h3>Des pirates liés à l'Iran s'en prennent aux automates de l'eau et de l'énergie</h3>
-            <p>Unit 42 décrit un groupe rattaché aux Gardiens de la révolution qui se connecte à des automates exposés sur Internet aux États-Unis et au Royaume-Uni via des protocoles industriels légitimes, pour en extraire ou modifier la logique et fausser les écrans de supervision.</p>
-            <div class="news-card__take"><strong>Mon analyse</strong>Aucun automate ne devrait être joignable depuis Internet : segmenter le réseau OT, imposer l'accès distant via un bastion et alerter sur toute modification de programme hors des fenêtres de maintenance.</div>
-            <a class="link" href="https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html" target="_blank" rel="noopener noreferrer">The Hacker News · 3 déc. 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Menace · Chaîne d'approvisionnement</span><span class="sev sev--high">Campagne</span></div>
+            <h3>WordPress : des flux de notifications d'extensions détournés pour créer des admins cachés</h3>
+            <p>Des attaquants ont injecté du JavaScript dans les notifications diffusées par l'éditeur ExtendThemes à huit extensions, dont Kubio. À l'ouverture du tableau de bord, le script crée un compte administrateur masqué et installe une fausse extension de cache, sans modifier le code des extensions.</p>
+            <div class="news-card__take"><strong>Mon analyse</strong>Le contrôle d'intégrité des fichiers d'extension ne suffit pas ici : auditer la liste des administrateurs et le dossier mu-plugins, mettre à jour les extensions, puis changer les mots de passe et invalider toutes les sessions admin.</div>
+            <a class="link" href="https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html" target="_blank" rel="noopener noreferrer">The Hacker News · 9 déc. 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-cat="threat">
             <div class="news-card__visual" aria-hidden="true">
               <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="6" width="20" height="36" rx="4"/><path d="M21 37h6"/><circle cx="24" cy="20" r="6"/><path d="M24 11v4M24 25v4M15 20h4M29 20h4"/></svg></span>
-              <span class="news-card__id"><b>80 409 commandes</b><small>GitDoor · Asie et Afrique</small></span>
+              <span class="news-card__id"><b>ClickFix</b><small>Agent IA OpenCode · cryptomonnaies</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Menace · Espionnage</span><span class="sev sev--high">Campagne</span></div>
-            <h3>GitDoor : un espion pilote ses implants via l'historique de commits GitHub</h3>
-            <p>Un opérateur sinophone a utilisé une centaine de dépôts GitHub comme serveur de commande contre des administrations, notamment en Asie et en Afrique. Les données visées touchent à la diplomatie, à la défense, aux identifiants et aux messageries comme Signal ou WhatsApp.</p>
-            <div class="news-card__take"><strong>Mon analyse</strong>Le trafic vers GitHub passe souvent sans contrôle : alerter dans le SIEM sur les accès à l'API GitHub depuis des serveurs ou des processus inhabituels (PowerShell, binaires inconnus) et limiter ces flux au proxy.</div>
-            <a class="link" href="https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html" target="_blank" rel="noopener noreferrer">The Hacker News · 4 déc. 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Menace · Poste de travail</span><span class="sev sev--high">Campagne</span></div>
+            <h3>Un faux CAPTCHA transforme l'agent de code IA OpenCode en outil de vol</h3>
+            <p>Selon Microsoft, un faux reCAPTCHA pousse la victime à coller une commande PowerShell qui installe une extension de navigateur malveillante et l'agent OpenCode. L'agent reçoit ensuite des instructions de l'attaquant pour collecter les cookies de Chrome et d'Edge.</p>
+            <div class="news-card__take"><strong>Mon analyse</strong>Alerter dans le SIEM sur les commandes PowerShell lancées depuis la boîte Exécuter (clé RunMRU) et sur les tâches planifiées récentes. Restreindre les extensions à une liste autorisée et sensibiliser les utilisateurs : aucun site légitime ne demande de coller une commande.</div>
+            <a class="link" href="https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html" target="_blank" rel="noopener noreferrer">The Hacker News · 10 déc. 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-delay="1" data-cat="reg">
             <div class="news-card__visual" aria-hidden="true">
               <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 5H13a3 3 0 0 0-3 3v32a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3V15z"/><path d="M28 5v10h10"/><path d="M17 27l5 5 9-10"/></svg></span>
-              <span class="news-card__id"><b>Avis ANSSI</b><small>IA · post-quantique</small></span>
+              <span class="news-card__id"><b>Loi Résilience</b><small>NIS 2 · DORA · REC</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Réglementation · France</span><span class="sev sev--info">Avis</span></div>
-            <h3>IA et cryptographie : l'ANSSI maintient l'échéance de 2030 pour le post-quantique</h3>
-            <p>Après des travaux publiés le 1er décembre sur la cryptographie à base de réseaux, l'ANSSI estime qu'il n'y a pas de menace opérationnelle immédiate. Elle garde l'objectif de migrer les systèmes sensibles d'ici fin 2030, avec des exigences de qualification dès 2027 pour les produits les plus critiques.</p>
-            <div class="news-card__take"><strong>Mon analyse</strong>Aucune raison de suspendre les projets : poursuivre l'inventaire cryptographique, privilégier les schémas hybrides et demander aux fournisseurs leur feuille de route post-quantique.</div>
-            <a class="link" href="https://www.lemondeinformatique.fr/cybersecurite-conformite/ia-et-cryptographie-l-anssi-maintient-le-cap-sur-2030" target="_blank" rel="noopener noreferrer">Le Monde Informatique · 4 déc. 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Réglementation · France</span><span class="sev sev--info">Accord CMP</span></div>
+            <h3>NIS 2 et DORA : députés et sénateurs s'accordent sur la loi Résilience</h3>
+            <p>La commission mixte paritaire a trouvé un accord le 10 décembre sur le texte qui transpose NIS 2, DORA et REC. Plus de 15 000 entités pourraient entrer dans le périmètre, avec enregistrement auprès de l'ANSSI et notification des incidents importants ; un vote final des deux chambres reste nécessaire.</p>
+            <div class="news-card__take"><strong>Mon analyse</strong>Sans attendre les décrets, les organisations concernées peuvent préparer la gouvernance cyber, la procédure de notification d'incident et la journalisation centralisée qui permettra de la tenir dans les délais.</div>
+            <a class="link" href="https://www.lemondeinformatique.fr/cybersecurite-conformite/nis-2-et-dora-un-accord-parlementaire-debloque-la-transposition-francaise" target="_blank" rel="noopener noreferrer">Le Monde Informatique · 11 déc. 2026 ↗</a>
           </article>
 
           <article class="news-card reveal" data-delay="2" data-cat="event">
             <div class="news-card__visual" aria-hidden="true">
               <span class="news-card__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="32" rx="4"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M13 27h4M22 27h4M31 27h4M13 34h4M22 34h4"/></svg></span>
-              <span class="news-card__id"><b>9 → 11 mars</b><small>Lille · Grand Palais</small></span>
+              <span class="news-card__id"><b>27 → 28 janv.</b><small>Paris · Espace Champerret</small></span>
             </div>
-            <div class="news-card__meta"><span class="news-card__cat">Événement · Agenda</span><span class="sev sev--info">Mars 2027</span></div>
-            <h3>FIC 2027 : candidatures ouvertes pour le pavillon Hauts-de-France</h3>
-            <p>Le Forum International de la Cybersécurité se tiendra à Lille du 9 au 11 mars 2027. Les TPE, PME et start-up cyber des Hauts-de-France peuvent candidater au pavillon régional jusqu'au 11 décembre à midi.</p>
-            <div class="news-card__take"><strong>Mon analyse</strong>Un rendez-vous européen de référence pour la cyber défensive : l'occasion de comparer les solutions SOC et SIEM du marché et de rencontrer des recruteurs.</div>
-            <a class="link" href="https://hdf.campuscyber.fr/wp-content/uploads/2026/11/FIC-2027_Dossier-inscription_VF.pdf" target="_blank" rel="noopener noreferrer">Campus Cyber Hauts-de-France · nov. 2026 ↗</a>
+            <div class="news-card__meta"><span class="news-card__cat">Événement · Agenda</span><span class="sev sev--info">Janvier 2027</span></div>
+            <h3>Cyber Show Paris 2027 : le salon cyber et IA revient fin janvier</h3>
+            <p>La 4e édition de ce salon professionnel se tiendra les 27 et 28 janvier 2027 à l'Espace Champerret. Les organisateurs annoncent environ 6 000 participants, 85 conférences et un nouvel espace dédié aux éditeurs de solutions d'IA.</p>
+            <div class="news-card__take"><strong>Mon analyse</strong>Un bon format pour suivre en un lieu les retours d'expérience des RSSI et voir comment les éditeurs intègrent l'IA dans la détection et la réponse aux incidents.</div>
+            <a class="link" href="https://www.agenda-tech.com/events/cyber-show-paris-2027" target="_blank" rel="noopener noreferrer">Agenda Tech · déc. 2026 ↗</a>
           </article>
         </div>
 
